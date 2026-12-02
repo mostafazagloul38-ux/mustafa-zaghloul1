@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mustafa Zaghloul | مونتاج وصناعة محتوى</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#004A7C;--navy-d:#00304f;--ice:#F0F4F8;--teal:#00D3D0;--ink:#0d2233;--muted:#4d6578;--card:#fff;--line:rgba(0,74,124,.14);--bg:#F0F4F8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root:not([data-theme="light"]){}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#071a29;--card:#0d2a40;--ink:#e8f1f8;--muted:#9db6c9;--line:rgba(0,211,208,.18)}}
+:root[data-theme="dark"]{--bg:#071a29;--card:#0d2a40;--ink:#e8f1f8;--muted:#9db6c9;--line:rgba(0,211,208,.18)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font-family:'Alexandria','IBM Plex Sans Arabic',Tahoma,sans-serif;line-height:1.9;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+section{padding:96px 0}
+h2{font-size:clamp(1.6rem,4vw,2.5rem);font-weight:800;line-height:1.4;margin-bottom:14px}
+p.lead{color:var(--muted);max-width:60ch}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+
+/* nav */
+nav{position:fixed;inset:env(safe-area-inset-top,0px) 0 auto;z-index:20;display:flex;justify-content:center;padding:12px 16px}
+nav .bar{display:flex;align-items:center;gap:22px;padding:8px 10px 8px 22px;border-radius:999px;background:rgba(0,48,79,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);color:#fff;font-size:.9rem}
+nav .bar a.l{opacity:.85;transition:opacity .2s}nav .bar a.l:hover{opacity:1}
+nav .bar b{font-weight:800;letter-spacing:.04em;direction:ltr}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:700;padding:13px 28px;border-radius:999px;transition:transform .18s,box-shadow .25s,background .25s}
+.btn:active{transform:scale(.95)}
+.btn-t{background:var(--teal);color:#003347}
+.btn-t:hover{box-shadow:0 8px 28px rgba(0,211,208,.45);transform:translateY(-2px)}
+.btn-g{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.btn-g:hover{background:rgba(255,255,255,.1)}
+nav .btn{padding:8px 18px;font-size:.85rem}
+@media(max-width:640px){nav .bar a.l{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;background:radial-gradient(120% 90% at 80% 0%,#0a6aa8 0,var(--navy) 45%,var(--navy-d) 100%);color:#fff;overflow:hidden;padding:120px 0 80px}
+.tracks{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:16px;opacity:.5;pointer-events:none;direction:ltr}
+.track{height:34px;display:flex;gap:10px;width:200%;animation:slide var(--d) linear infinite}
+.track i{display:block;height:100%;border-radius:8px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+.track i.a{background:rgba(0,211,208,.22);border-color:rgba(0,211,208,.4)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.playhead{position:absolute;top:0;bottom:0;left:62%;width:2px;background:var(--teal);box-shadow:0 0 18px var(--teal);animation:scan 9s ease-in-out infinite alternate}
+.playhead::before{content:"";position:absolute;top:0;left:-6px;border:7px solid transparent;border-top:11px solid var(--teal);border-bottom:0}
+@keyframes scan{from{left:18%}to{left:84%}}
+.hero .in{position:relative;z-index:2}
+.hero .name{direction:ltr;text-align:right;font-weight:800;letter-spacing:.12em;font-size:.95rem}
+.hero .role{direction:ltr;text-align:right;color:var(--teal);font-weight:400;font-size:.8rem;letter-spacing:.2em;margin-bottom:34px}
+.hero h1{font-size:clamp(2.4rem,8vw,5.2rem);font-weight:800;line-height:1.25;max-width:12ch;margin-bottom:22px}
+.hero p{font-size:clamp(1rem,2vw,1.2rem);max-width:46ch;opacity:.88;margin-bottom:36px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .in>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .in>*:nth-child(2){animation-delay:.08s}.hero .in>*:nth-child(3){animation-delay:.2s}.hero .in>*:nth-child(4){animation-delay:.32s}.hero .in>*:nth-child(5){animation-delay:.44s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+
+/* pricing */
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.cur{position:relative}
+.cur select{appearance:none;-webkit-appearance:none;font:inherit;font-weight:700;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 20px 12px 44px;cursor:pointer;transition:border-color .2s}
+.cur select:hover{border-color:var(--teal)}
+.cur::after{content:"";position:absolute;left:18px;top:50%;width:8px;height:8px;border:solid var(--navy);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.seg{display:flex;padding:6px;gap:6px;background:var(--card);border:1.5px solid var(--line);border-radius:18px}
+.seg button{font:inherit;font-weight:700;font-size:1rem;color:var(--muted);background:transparent;border:0;border-radius:13px;padding:12px 22px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .3s,color .3s,transform .18s}
+.seg button small{font-weight:500;opacity:.7;direction:ltr}
+.seg button span{font-size:1.2rem}
+.seg button:active{transform:scale(.95)}
+.seg button.on{background:var(--navy);color:#fff;box-shadow:0 6px 18px rgba(0,74,124,.35)}
+@media(max-width:520px){.seg{width:100%}.seg button{flex:1;justify-content:center;padding:12px 8px;font-size:.9rem}}
+.alt{margin-top:10px;font-size:.88rem;color:var(--muted);padding:8px 14px;border-radius:12px;background:rgba(0,211,208,.1);display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:34px 30px;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(0,74,124,.14);border-color:var(--teal)}
+.card h3{font-size:1.3rem;font-weight:800}
+.card .en{direction:ltr;text-align:right;color:var(--muted);font-size:.8rem;margin-bottom:14px}
+.card .inc{color:var(--muted);font-size:.95rem;min-height:3.6em}
+.price{margin:26px 0 8px;padding-top:24px;border-top:1px dashed var(--line);display:flex;align-items:baseline;flex-wrap:wrap;gap:8px}
+.price .n{font-size:clamp(2rem,5vw,2.8rem);font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1.2}
+:root[data-theme="dark"] .price .n{color:var(--teal)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .price .n{color:var(--teal)}}
+.price .to{color:var(--muted);font-size:.9rem}
+.price .u{font-size:.9rem;color:var(--muted);width:100%}
+.note{margin-top:30px;padding:20px 24px;border-radius:18px;background:rgba(0,211,208,.1);border:1px solid rgba(0,211,208,.35)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:22px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;font-size:.95rem}
+.fact.free{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* before we start */
+.dark{background:var(--navy-d);color:#fff}
+.dark p.lead{color:rgba(255,255,255,.75)}
+.three{display:grid;gap:18px;margin-top:40px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.glass{padding:30px;border-radius:24px;background:rgba(255,255,255,.07);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);transition:background .3s,transform .3s}
+.glass:hover{background:rgba(255,255,255,.12);transform:translateY(-4px)}
+.glass h3{color:var(--teal);font-size:1.15rem;margin-bottom:6px}
+.glass ul{list-style:none;padding:0;margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.glass li{font-size:.85rem;padding:4px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.25)}
+.glass p{font-size:.95rem;opacity:.9}
+.why{margin-top:36px;max-width:64ch;border-right:3px solid var(--teal);padding-right:20px;opacity:.9}
+
+/* collab */
+.collab{display:grid;gap:40px;grid-template-columns:1.2fr 1fr;align-items:center}
+@media(max-width:800px){.collab{grid-template-columns:1fr}}
+.pack{position:relative;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:34px;text-align:center}
+.badge{position:absolute;top:-14px;right:28px;background:var(--teal);color:#003347;font-weight:800;font-size:.8rem;padding:5px 16px;border-radius:99px;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(0,211,208,0)}0%{box-shadow:0 0 0 0 rgba(0,211,208,.5)}}
+.pack b{display:block;font-size:3.4rem;color:var(--navy);line-height:1.2}
+:root[data-theme="dark"] .pack b{color:var(--teal)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .pack b{color:var(--teal)}}
+.pack span{color:var(--muted)}
+
+/* final */
+.final{background:linear-gradient(160deg,var(--navy) 0,var(--navy-d) 100%);color:#fff;text-align:center;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(0,211,208,.28),transparent 65%);top:-200px;left:-120px;animation:float 14s ease-in-out infinite alternate}
+@keyframes float{to{transform:translate(160px,60px)}}
+.final .wrap{position:relative;max-width:760px}
+.final p{opacity:.9;margin-bottom:18px}
+.final .big{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800;color:var(--teal);margin:34px 0}
+footer{padding:26px;text-align:center;color:var(--muted);font-size:.85rem;direction:ltr}
+
+.soc{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.soc a{display:flex;align-items:center;justify-content:center;gap:8px;min-width:48px;height:48px;padding:0 16px;border-radius:99px;border:1.5px solid rgba(255,255,255,.35);color:#fff;font-weight:700;font-size:.9rem;transition:background .25s,color .25s,transform .2s,border-color .25s}
+.soc a svg{width:22px;height:22px;flex:none}
+.soc a:hover{background:var(--teal);color:#003347;border-color:var(--teal);transform:translateY(-3px)}
+.soc a:active{transform:scale(.94)}
+footer .soc{margin:0 0 16px}
+footer .soc a{color:var(--navy);border-color:var(--line)}
+:root[data-theme="dark"] footer .soc a{color:var(--ink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) footer .soc a{color:var(--ink)}}
+.port{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:38px 34px}
+.port .btn{background:var(--navy);color:#fff}
+.port .btn:hover{box-shadow:0 8px 28px rgba(0,74,124,.4);transform:translateY(-2px)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="bar"><b>MZ</b><a class="l" href="#pricing">الأسعار</a><a class="l" href="#start">قبل ما نبدأ</a><a class="l" href="#collab">التعاون</a><a class="btn btn-t wa" href="#">واتساب</a></div></nav>
+
+<header class="hero" id="top">
+  <div class="tracks" aria-hidden="true">
+    <div class="track" style="--d:46s"><i style="width:180px"></i><i class="a" style="width:90px"></i><i style="width:240px"></i><i style="width:120px"></i><i class="a" style="width:200px"></i><i style="width:150px"></i><i style="width:180px"></i><i class="a" style="width:90px"></i><i style="width:240px"></i><i style="width:120px"></i><i class="a" style="width:200px"></i><i style="width:150px"></i></div>
+    <div class="track" style="--d:62s"><i class="a" style="width:140px"></i><i style="width:260px"></i><i style="width:100px"></i><i class="a" style="width:180px"></i><i style="width:130px"></i><i style="width:220px"></i><i class="a" style="width:140px"></i><i style="width:260px"></i><i style="width:100px"></i><i class="a" style="width:180px"></i><i style="width:130px"></i><i style="width:220px"></i></div>
+    <div class="track" style="--d:38s"><i style="width:110px"></i><i style="width:200px"></i><i class="a" style="width:160px"></i><i style="width:90px"></i><i style="width:250px"></i><i class="a" style="width:100px"></i><i style="width:110px"></i><i style="width:200px"></i><i class="a" style="width:160px"></i><i style="width:90px"></i><i style="width:250px"></i><i class="a" style="width:100px"></i></div>
+    <div class="playhead"></div>
+  </div>
+  <div class="wrap in">
+    <div class="name">MUSTAFA ZAGHLOUL</div>
+    <div class="role">VIDEO EDITOR | CONTENT CREATOR</div>
+    <h1>خلينا نصنع محتوى يحقق أهدافك</h1>
+    <p>المونتاج مش مجرد ترتيب لقطات، لكنه طريقة لتوصيل رسالتك للجمهور المناسب، وبناء حضور أقوى لعلامتك التجارية.</p>
+    <div class="cta"><a class="btn btn-t" href="#pricing">اكتشف خدماتي</a><a class="btn btn-g" href="#pricing">شوف الأسعار</a></div>
+  </div>
+</header>
+
+<section id="pricing"><div class="wrap">
+  <div class="top rv">
+    <div><h2>الخدمات والأسعار</h2><p class="lead">اختار العملة اللي تناسبك والأسعار هتتغير فورًا.</p></div>
+    <div class="seg" role="group" aria-label="اختر العملة"><button type="button" data-c="EGP" class="on"><span>🇪🇬</span> جنيه مصري <small>EGP</small></button><button type="button" data-c="USD"><span>🇺🇸</span> دولار أمريكي <small>USD</small></button></div>
+  </div>
+  <div class="grid">
+    <article class="card rv">
+      <h3>فيديوهات قصيرة</h3><div class="en">Short-Form Videos</div>
+      <p class="inc">Reels – TikTok – YouTube Shorts.</p>
+      <div class="price"><span class="u">يبدأ من</span><span class="n" data-egp="400" data-usd="8">400</span><span class="to">إلى</span><span class="n" data-egp="1250" data-usd="25">1250</span><span class="u cu">جنيه مصري</span></div>
+    </article>
+    <article class="card rv">
+      <h3>الفيديوهات الترويجية</h3><div class="en">Promotional Videos</div>
+      <p class="inc">فيديوهات المنتجات والإعلانات والتعريف بالعلامات التجارية والأنشطة التجارية.</p>
+      <div class="price"><span class="u">يبدأ من</span><span class="n" data-egp="800" data-usd="15">800</span><span class="to">إلى</span><span class="n" data-egp="2000" data-usd="40">2000</span><span class="u cu">جنيه مصري</span></div>
+    </article>
+  </div>
+  <div class="note rv">كل مشروع له متطلباته الخاصة، لذلك يتم تحديد السعر النهائي بناءً على طبيعة وحجم المشروع.</div>
+  <h3 class="rv" style="margin-top:44px;font-size:1.1rem">السعر بيتحدد بناءً على:</h3>
+  <div class="facts">
+    <div class="fact rv">حجم المشروع وكمية الخامات المطلوب العمل عليها.</div>
+    <div class="fact rv">نوع المونتاج والأسلوب المطلوب تنفيذه.</div>
+    <div class="fact rv">مدة الفيديو النهائية.</div>
+    <div class="fact free rv">كل مشروع يشمل تعديلين مجانيين لضمان الوصول إلى النتيجة التي تتوقعها.</div>
+  </div>
+</div></section>
+
+<section class="dark" id="start"><div class="wrap">
+  <h2 class="rv">عشان نطلع بأفضل نتيجة، محتاج أعرف منك 3 حاجات بسيطة.</h2>
+  <div class="three">
+    <div class="glass rv"><h3>أولًا: هدف الفيديو</h3><p>إيه الهدف اللي عايز تحققه من الفيديو؟</p>
+      <ul><li>زيادة المبيعات</li><li>زيادة الوعي بالعلامة التجارية</li><li>زيادة التفاعل</li><li>التعريف بمنتج أو خدمة</li><li>بناء البراند الشخصي</li></ul></div>
+    <div class="glass rv"><h3>ثانيًا: الجمهور المستهدف</h3><p>مين الأشخاص اللي عايز توصلهم من خلال الفيديو؟</p><p style="margin-top:10px;opacity:.75">فهم الجمهور المستهدف بيساعدنا نختار طريقة عرض المحتوى والأسلوب المناسب للتواصل معاهم.</p></div>
+    <div class="glass rv"><h3>ثالثًا: المراجع (References)</h3><p>هل عندك فيديوهات أو نماذج معينة حابب نوصل لأسلوب مشابه ليها؟</p><p style="margin-top:10px;opacity:.75">ممكن تشارك معايا روابط الفيديوهات اللي بتعجبك عشان نحدد الاتجاه الإبداعي المناسب.</p></div>
+  </div>
+  <p class="why rv">بسأل عن التفاصيل دي لأن هدفي مش مجرد إني أعملك فيديو شكله حلو، لكن إني أساعدك تصنع محتوى يخدم أهداف البيزنس بتاعك ويوصل رسالتك للجمهور الصح.</p>
+</div></section>
+
+<section id="collab"><div class="wrap collab">
+  <div class="rv"><h2>ناوي نشتغل مع بعض بشكل مستمر؟</h2>
+    <p class="lead">لو عندك احتياج شهري لصناعة المحتوى، بنوفر أسعار خاصة للباقات الشهرية بدل ما نحاسب على كل فيديو بشكل منفصل.</p>
+    <p class="lead" style="margin-top:14px">التعاون المستمر بيساعدنا نفهم البراند بشكل أعمق، ونحافظ على هوية محتوى ثابتة، ونشتغل على تطوير النتائج مع الوقت.</p></div>
+  <div class="pack rv"><div class="badge">خصم خاص للتعاون الشهري</div><span>مثال</span><b>8</b><span>فيديوهات شهريًا</span></div>
+</div></section>
+
+<section id="work" style="padding-top:0"><div class="wrap"><div class="port rv"><div><h2 style="margin-bottom:6px">معرض الأعمال</h2><p class="lead">شوف مشاريعي وأمثلة من الشغل على Behance.</p></div><a class="btn" href="https://www.behance.net/mostafa_zagloul11" target="_blank" rel="noopener">شوف أعمالي على Behance</a></div></div></section>
+
+<section class="final"><div class="wrap">
+  <h2 class="rv">أنا مش مجرد مونتير بيعملك فيديوهات.</h2>
+  <p class="rv">أنا بشوف نفسي شريك إبداعي بيشتغل معاك، وبيفهم طبيعة البراند والجمهور المستهدف، وبساعدك تقدم محتوى ليه هدف ورسالة واضحة.</p>
+  <p class="rv">نجاح الفيديو مش بس في شكله النهائي، لكن في قدرته على توصيل رسالتك والمساهمة في نجاح البيزنس بتاعك.</p>
+  <div class="big rv">خلينا نبدأ ونبني حاجة تستاهل!</div>
+  <a class="btn btn-t wa rv" href="#">تواصل معايا على واتساب</a>
+  <div class="soc rv"><a data-k="tt" href="https://www.tiktok.com/@mustafa.zagloul?is_from_webapp=1&sender_device=pc">تيك توك</a><a data-k="ig" href="https://www.instagram.com/mustafa.zaghloull?fqnt=aW1mdHRmemc1a2hu">انستجرام</a><a data-k="be" href="https://www.behance.net/mostafa_zagloul11">Behance</a></div>
+</div></section>
+<footer><div class="soc"><a data-k="tt" aria-label="TikTok" href="https://www.tiktok.com/@mustafa.zagloul?is_from_webapp=1&sender_device=pc"></a><a data-k="ig" aria-label="Instagram" href="https://www.instagram.com/mustafa.zaghloull?fqnt=aW1mdHRmemc1a2hu"></a><a data-k="be" aria-label="Behance" href="https://www.behance.net/mostafa_zagloul11"></a></div>© MUSTAFA ZAGHLOUL — VIDEO EDITOR | CONTENT CREATOR</footer>
+
+<script>
+const WA_NUMBER="201214957149";
+const WA_MSG=encodeURIComponent("أهلًا مصطفى، حابب أبدأ مشروع مونتاج.");
+document.querySelectorAll(".wa").forEach(a=>{a.href=`https://wa.me/${WA_NUMBER}?text=${WA_MSG}`;a.target="_blank";a.rel="noopener"});
+
+const fmt=new Intl.NumberFormat("ar-EG");
+const nums=[...document.querySelectorAll(".n")],labels=[...document.querySelectorAll(".cu")];
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function setCur(c){
+  labels.forEach(l=>l.textContent=c==="EGP"?"جنيه مصري":"دولار أمريكي");
+  nums.forEach(el=>{
+    const from=+el.dataset.cur||+el.dataset.egp,to=+el.dataset[c.toLowerCase()];
+    el.dataset.cur=to;
+    if(still){el.textContent=fmt.format(to);return}
+    const t0=performance.now();
+    (function step(t){const p=Math.min((t-t0)/650,1),e=1-Math.pow(1-p,3);
+      el.textContent=fmt.format(Math.round(from+(to-from)*e));
+      if(p<1)requestAnimationFrame(step)})(t0);
+  });
+}
+nums.forEach(n=>{n.dataset.cur=n.dataset.egp;n.textContent=fmt.format(+n.dataset.egp)});
+const btns=[...document.querySelectorAll(".seg button")];
+function alt(c){document.querySelectorAll(".price").forEach(p=>{let a=p.nextElementSibling;if(!a||!a.classList.contains("alt")){a=document.createElement("div");a.className="alt";p.after(a)}const n=[...p.querySelectorAll(".n")],o=c==="EGP"?"usd":"egp";a.textContent=(c==="EGP"?"بالدولار: من ":"بالجنيه: من ")+fmt.format(+n[0].dataset[o])+" إلى "+fmt.format(+n[1].dataset[o])+(c==="EGP"?" دولار":" جنيه")})}
+btns.forEach(b=>b.addEventListener("click",()=>{btns.forEach(x=>x.classList.toggle("on",x===b));setCur(b.dataset.c);alt(b.dataset.c)}));
+alt("EGP");
+
+const IC={tt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.3 2.4 1.8 4 4 4.2v3.1c-1.5 0-2.9-.5-4-1.3V15a6 6 0 1 1-6-6c.3 0 .7 0 1 .1v3.2a2.9 2.9 0 1 0 2 2.7V3z"/></svg>',ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',be:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h6a3 3 0 0 1 0 6H2zM2 12h7a3 3 0 0 1 0 6H2zM15 8h6M15 14a3 3 0 0 1 6 0v1h-6a3 3 0 0 0 5.200 1.800"/></svg>'};
+document.querySelectorAll(".soc a").forEach(a=>{a.target="_blank";a.rel="noopener";a.insertAdjacentHTML("afterbegin",IC[a.dataset.k])});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("on");io.unobserve(x.target)}}),{threshold:.15});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
